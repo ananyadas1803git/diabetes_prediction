@@ -6,7 +6,7 @@ Supports multiple augmentation methods:
 - ADASYN (Adaptive Synthetic Sampling)
 - Diffusion (Tabular Diffusion Model)
 """
-
+#Synthetic Data Generation 
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -14,7 +14,6 @@ from typing import Optional, Tuple
 import logging
 from imblearn.over_sampling import SMOTE, ADASYN
 from sklearn.preprocessing import StandardScaler
-
 
 class DataAugmentation:
     """Data augmentation class supporting multiple methods."""

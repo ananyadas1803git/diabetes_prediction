@@ -6,15 +6,22 @@ from typing import Dict, Any, List, Tuple, Optional
 from sklearn.metrics import (accuracy_score, precision_score, recall_score,
                              f1_score, roc_auc_score, roc_curve,
                              precision_recall_curve, average_precision_score,
-                             confusion_matrix)
+                             confusion_matrix, matthews_corrcoef,
+                             balanced_accuracy_score)
 from pathlib import Path
+
+from src.evaluation.calibration import (
+    compute_calibration_metrics,
+    plot_decision_curves,
+    plot_reliability_diagrams,
+)
 
 
 class ModelEvaluator:
     def __init__(self, config: Dict[str, Any], logger: Any):
         self.config = config
         self.logger = logger
-        self.plots_path = Path("results")  # Changed to save to results folder
+        self.plots_path = Path(config["evaluation"].get("plots_path", "results"))
         self.plots_path.mkdir(parents=True, exist_ok=True)
         sns.set_style("whitegrid")
         plt.rcParams["figure.figsize"] = (12, 8)
@@ -28,13 +35,36 @@ class ModelEvaluator:
 
     def compute_metrics(self, y_true: np.ndarray, y_pred: np.ndarray, y_proba: np.ndarray) -> Dict[str, float]:
         positive_probability = self._extract_positive_proba(y_proba)
+        tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
+        specificity = float(tn / (tn + fp)) if (tn + fp) else float("nan")
+        cal = compute_calibration_metrics(y_true, positive_probability, n_bins=10, strategy="uniform")
         return {
-            "accuracy": accuracy_score(y_true, y_pred),
-            "precision": precision_score(y_true, y_pred, zero_division=0),
-            "recall": recall_score(y_true, y_pred, zero_division=0),
-            "f1": f1_score(y_true, y_pred, zero_division=0),
-            "roc_auc": roc_auc_score(y_true, positive_probability),
+            "accuracy": float(accuracy_score(y_true, y_pred)),
+            "precision": float(precision_score(y_true, y_pred, zero_division=0)),
+            "recall": float(recall_score(y_true, y_pred, zero_division=0)),
+            "f1": float(f1_score(y_true, y_pred, zero_division=0)),
+            "roc_auc": float(roc_auc_score(y_true, positive_probability)),
+            "pr_auc": float(average_precision_score(y_true, positive_probability)),
+            "mcc": float(matthews_corrcoef(y_true, y_pred)),
+            "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
+            "specificity": specificity,
+            "brier_score": float(cal["brier_score"]),
+            "log_loss": float(cal["log_loss"]),
+            "ece": float(cal["ece"]),
         }
+
+    @staticmethod
+    def compute_confusion_counts(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, int]:
+        tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
+        return {"tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp)}
+
+    def plot_calibration_curve(self, y_true: np.ndarray, y_proba: np.ndarray, model_name: str = "Model") -> None:
+        proba = self._extract_positive_proba(y_proba)
+        plot_reliability_diagrams(y_true, {model_name: proba}, self.plots_path / "calibration_curve.png")
+
+    def plot_decision_curve(self, y_true: np.ndarray, y_proba: np.ndarray, model_name: str = "Model") -> None:
+        proba = self._extract_positive_proba(y_proba)
+        plot_decision_curves(y_true, {model_name: proba}, self.plots_path / "decision_curve.png")
 
     def find_best_threshold(self, y_true: np.ndarray, probabilities: np.ndarray, method: str = "youden", beta: float = 1.0) -> float:
         if method == "fixed":
@@ -72,6 +102,8 @@ class ModelEvaluator:
             self.plot_confusion_matrix(y_true, y_pred, model_name)
             self.plot_roc_curve(y_true, y_proba, model_name)
             self.plot_precision_recall_curve(y_true, y_proba, model_name)
+            self.plot_calibration_curve(y_true, y_proba, model_name)
+            self.plot_decision_curve(y_true, y_proba, model_name)
         return metrics
 
     def plot_confusion_matrix(self, y_true: np.ndarray, y_pred: np.ndarray, model_name: str = "Model") -> None:

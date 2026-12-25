@@ -1,0 +1,77 @@
+{
+  "created_utc": "2026-12-25T03:50:21.228931+00:00",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "reference_model": "default_xgboost",
+  "n_bootstrap": 1000,
+  "splits": [
+    {
+      "seed": 42,
+      "train_rows": 152207,
+      "val_rows": 50736,
+      "test_rows": 50737,
+      "overlaps": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      }
+    },
+    {
+      "seed": 43,
+      "train_rows": 152207,
+      "val_rows": 50736,
+      "test_rows": 50737,
+      "overlaps": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      }
+    },
+    {
+      "seed": 44,
+      "train_rows": 152208,
+      "val_rows": 50735,
+      "test_rows": 50737,
+      "overlaps": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      }
+    },
+    {
+      "seed": 45,
+      "train_rows": 152208,
+      "val_rows": 50735,
+      "test_rows": 50737,
+      "overlaps": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      }
+    },
+    {
+      "seed": 46,
+      "train_rows": 152207,
+      "val_rows": 50737,
+      "test_rows": 50736,
+      "overlaps": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      }
+    }
+  ],
+  "runtime_seconds": 375.5890153340297,
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.0",
+    "xgboost": "3.2.0"
+  }
+}

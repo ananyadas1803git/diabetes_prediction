@@ -17,11 +17,20 @@ class FeatureSelector:
         self.selected_features: list[str] | None = None
 
     def correlation_filtering(self, X, feature_names, threshold=0.9):
-        corr = pd.DataFrame(X, columns=feature_names).corr().abs()
+        df = pd.DataFrame(X, columns=feature_names)
+        constant_cols = [name for name in feature_names if df[name].nunique(dropna=False) <= 1]
+        if constant_cols:
+            self.logger.warning("Removing constant feature(s) during correlation filtering: %s", constant_cols)
+        non_constant = [name for name in feature_names if name not in constant_cols]
+        corr = df[non_constant].corr().abs()
         upper = corr.where(np.triu(np.ones(corr.shape), k=1).astype(bool))
-        removed = [name for name in upper.columns if (upper[name] > threshold).any()]
+        removed = constant_cols + [name for name in upper.columns if (upper[name] > threshold).any()]
         selected = [name for name in feature_names if name not in removed]
-        self.feature_scores["correlation"] = {"removed": removed, "selected": selected}
+        self.feature_scores["correlation"] = {
+            "removed": removed,
+            "constant_removed": constant_cols,
+            "selected": selected,
+        }
         return selected
 
     def _count(self, n_features: int | None, feature_names: list[str]) -> int:
@@ -54,6 +63,11 @@ class FeatureSelector:
         return table.head(self._count(n_features, feature_names))["feature"].tolist()
 
     def ensemble_selection(self, X, y, feature_names):
+        if self.config["feature_selection"].get("n_features_to_select") in (None, "all"):
+            self.logger.warning(
+                "n_features_to_select is 'all'; rank-based methods will select every feature, "
+                "making ensemble voting non-selective except for correlation/constant filtering."
+            )
         methods = self.config["feature_selection"]["methods"]
         votes = dict.fromkeys(feature_names, 0)
         for method in methods:

@@ -1,0 +1,194 @@
+{
+  "status": "complete",
+  "created_utc": "2026-12-25T04:06:32.760602+00:00",
+  "dataset": "data/raw/diabetes_binary_health_indicators_BRFSS2015.csv",
+  "dataset_sha256": "19f367e3e3350768f0c144c5d73ee5b355f67a57eaaa86ca7bd8aec594d8b1d0",
+  "target": "Diabetes_binary",
+  "split_manifest": "results/diabetes_binary/split_manifest.json",
+  "split_procedure": {
+    "dataset_path": "data/raw/diabetes_binary_health_indicators_BRFSS2015.csv",
+    "dataset_sha256": "19f367e3e3350768f0c144c5d73ee5b355f67a57eaaa86ca7bd8aec594d8b1d0",
+    "target_column": "Diabetes_binary",
+    "random_seed": 42,
+    "split_seeds": {
+      "test_holdout": 42,
+      "validation_holdout": 43
+    },
+    "split_method": "StratifiedGroupKFold (5 folds, then 4 folds)",
+    "group_definition": "Exact predictor-row equality excluding target; conflicting labels remain grouped",
+    "requested_fractions": {
+      "train": 0.6,
+      "validation": 0.2,
+      "test": 0.2
+    },
+    "partitions": {
+      "train": {
+        "rows": 152207,
+        "fraction": 0.5999960580258593,
+        "class_counts": {
+          "0.0": 131000,
+          "1.0": 21207
+        }
+      },
+      "validation": {
+        "rows": 50736,
+        "fraction": 0.2,
+        "class_counts": {
+          "0.0": 43667,
+          "1.0": 7069
+        }
+      },
+      "test": {
+        "rows": 50737,
+        "fraction": 0.20000394197414065,
+        "class_counts": {
+          "0.0": 43667,
+          "1.0": 7070
+        }
+      }
+    },
+    "unique_predictor_groups": 227908,
+    "duplicate_predictor_rows": 25772,
+    "predictor_groups_with_conflicting_labels": 1566,
+    "cross_partition_duplicate_groups": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "scikit_learn_version": "1.9.0"
+  },
+  "partition_rows": {
+    "train": 152207,
+    "validation": 50736,
+    "test": 50737
+  },
+  "positive_prevalence": {
+    "train": 0.1393299913932999,
+    "validation": 0.13932907600126143,
+    "test": 0.1393460393795455
+  },
+  "preprocessing": "Shared DataPreprocessor: medians and StandardScaler fit on train; feature engineering is deterministic; same features and rows for all models.",
+  "augmentation": "None. Candidate fits use original training rows only; validation and test remain real.",
+  "imbalance_handling": "XGBoost scale_pos_weight=6.17720563965, calculated from y_train only.",
+  "objective": "Maximize sklearn average_precision (validation PR-AUC/AP); choose final classification threshold separately by maximum validation positive-class F1; first maximum retained.",
+  "random_seed": 42,
+  "thread_budget": "n_jobs=1 for every XGBoost candidate and final fit.",
+  "search_space": {
+    "max_depth": {
+      "type": "int",
+      "min": 3,
+      "max": 10
+    },
+    "learning_rate": {
+      "type": "float",
+      "min": 0.01,
+      "max": 0.2
+    },
+    "n_estimators": {
+      "type": "int",
+      "min": 50,
+      "max": 500
+    },
+    "gamma": {
+      "type": "float",
+      "min": 0.0,
+      "max": 8.0
+    },
+    "min_child_weight": {
+      "type": "int",
+      "min": 1,
+      "max": 3
+    },
+    "subsample": {
+      "type": "float",
+      "min": 0.4,
+      "max": 1.0
+    },
+    "colsample_bytree": {
+      "type": "float",
+      "min": 0.4,
+      "max": 1.0
+    },
+    "reg_alpha": {
+      "type": "float",
+      "min": 0.0,
+      "max": 2.0
+    },
+    "reg_lambda": {
+      "type": "float",
+      "min": 0.0,
+      "max": 3.0
+    }
+  },
+  "project_tso_hba": {
+    "population_size": 15,
+    "max_iterations": 30,
+    "early_stopping_rounds": 8,
+    "nominal_max_candidate_fits": 465,
+    "actual_candidate_fits": 240,
+    "unique_decoded_candidates": 214,
+    "repeated_candidate_fits": 26,
+    "stopping": "At max_iterations or after early_stopping_rounds consecutive generations without a new global best.",
+    "iterations_run": 15,
+    "phase_history": [
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso",
+      "tso"
+    ],
+    "phase_counts": {
+      "tso": 15,
+      "hba": 0
+    },
+    "search_wall_seconds": 331.0345941670239,
+    "candidate_fit_seconds": 331.00850033725146,
+    "final_train_fit_seconds": 1.6403856669785455,
+    "best_validation_average_precision": 0.43627339735415516
+  },
+  "optuna_tpe": {
+    "sampler": "Optuna TPESampler",
+    "trials": 240,
+    "actual_candidate_fits": 240,
+    "unique_decoded_candidates": 240,
+    "repeated_candidate_fits": 0,
+    "stopping": "Fixed trial count equal to TSO-HBA actual candidate-fit count.",
+    "search_wall_seconds": 582.3764448750298,
+    "candidate_fit_seconds": 580.8922504101647,
+    "final_train_fit_seconds": 2.86081274994649,
+    "best_validation_average_precision": 0.4373033143390791
+  },
+  "default_xgboost": {
+    "parameters": {
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
+      "random_state": 42,
+      "scale_pos_weight": 6.177205639647286,
+      "n_jobs": 1
+    },
+    "search_candidate_fits": 0,
+    "final_train_fit_seconds": 0.5103597500128672,
+    "validation_average_precision": 0.419292136314763
+  },
+  "candidate_evaluations": "results/diabetes_binary/tso_hba_audit/candidate_evaluations.json",
+  "fixed_configurations": "results/diabetes_binary/tso_hba_audit/comparison_configuration.json",
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.0",
+    "xgboost": "3.2.0"
+  },
+  "test_metrics": "results/diabetes_binary/tso_hba_audit/test_metrics.csv",
+  "completed_utc": "2026-12-25T04:06:33.099806+00:00"
+}

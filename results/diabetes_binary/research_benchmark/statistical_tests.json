@@ -1,0 +1,274 @@
+{
+  "reference_model": "default_xgboost",
+  "primary_seed": 42,
+  "comparisons": {
+    "logistic_regression": {
+      "delong_roc_auc": {
+        "auc_a": 0.824630915878753,
+        "auc_b": 0.8214060125673377,
+        "diff": 0.003224903311415339,
+        "se_diff": 0.0011005761572845335,
+        "z_stat": 2.930195507207958,
+        "p_value": 0.0033874880194125056,
+        "ci_low": 0.0010678136808941635,
+        "ci_high": 0.005381992941936515
+      },
+      "paired_bootstrap_pr_auc": {
+        "metric": "pr_auc",
+        "metric_a": 0.4106653065860154,
+        "metric_b": 0.41745141431998734,
+        "diff": -0.0067861077339719245,
+        "ci_low": -0.013578608195883994,
+        "ci_high": -0.00020706077255978474,
+        "p_value": 0.04695304695304695,
+        "n_bootstrap": 1000
+      },
+      "paired_bootstrap_f1": {
+        "metric": "f1",
+        "metric_a": 0.46414956394589796,
+        "metric_b": 0.46084860714085535,
+        "diff": 0.0033009568050426097,
+        "ci_low": -0.00225242703231068,
+        "ci_high": 0.008469621623550833,
+        "p_value": 0.21978021978021978,
+        "n_bootstrap": 1000
+      },
+      "mcnemar": {
+        "n11": 39002,
+        "n10": 1474,
+        "n01": 2116,
+        "n00": 8145,
+        "method": "chi2_continuity_corrected",
+        "statistic": 114.45153203342619,
+        "p_value": 1.0377190789699731e-26
+      },
+      "wilcoxon_across_seeds": {
+        "roc_auc": {
+          "mean_diff": 0.002858628022684262,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        },
+        "pr_auc": {
+          "mean_diff": -0.005044665150291594,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        },
+        "f1": {
+          "mean_diff": 0.0003343368183968742,
+          "statistic": 7.0,
+          "p_value": 1.0,
+          "n_pairs": 5
+        },
+        "mcc": {
+          "mean_diff": 0.0009625656573095332,
+          "statistic": 5.0,
+          "p_value": 0.625,
+          "n_pairs": 5
+        }
+      }
+    },
+    "random_forest": {
+      "delong_roc_auc": {
+        "auc_a": 0.8014329792250201,
+        "auc_b": 0.8214060125673377,
+        "diff": -0.019973033342317592,
+        "se_diff": 0.0013839933637539135,
+        "z_stat": -14.431451671229961,
+        "p_value": 3.2810193872075963e-47,
+        "ci_low": -0.022685610490117705,
+        "ci_high": -0.01726045619451748
+      },
+      "paired_bootstrap_pr_auc": {
+        "metric": "pr_auc",
+        "metric_a": 0.37575968029367485,
+        "metric_b": 0.41745141431998734,
+        "diff": -0.04169173402631249,
+        "ci_low": -0.04889366758538567,
+        "ci_high": -0.03429302816220678,
+        "p_value": 0.000999000999000999,
+        "n_bootstrap": 1000
+      },
+      "paired_bootstrap_f1": {
+        "metric": "f1",
+        "metric_a": 0.43713189603933644,
+        "metric_b": 0.46084860714085535,
+        "diff": -0.023716711101518906,
+        "ci_low": -0.030377466334831734,
+        "ci_high": -0.017968735796628117,
+        "p_value": 0.000999000999000999,
+        "n_bootstrap": 1000
+      },
+      "mcnemar": {
+        "n11": 38277,
+        "n10": 2043,
+        "n01": 2841,
+        "n00": 7576,
+        "method": "chi2_continuity_corrected",
+        "statistic": 130.05917280917282,
+        "p_value": 3.9774222757635354e-30
+      },
+      "wilcoxon_across_seeds": {
+        "roc_auc": {
+          "mean_diff": -0.01819276736570117,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        },
+        "pr_auc": {
+          "mean_diff": -0.042934626275853746,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        },
+        "f1": {
+          "mean_diff": -0.02423548658793191,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        },
+        "mcc": {
+          "mean_diff": -0.03048666595807168,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        }
+      }
+    },
+    "hist_gradient_boosting": {
+      "delong_roc_auc": {
+        "auc_a": 0.8290489787228268,
+        "auc_b": 0.8214060125673377,
+        "diff": 0.007642966155489095,
+        "se_diff": 0.0008261444285923512,
+        "z_stat": 9.251368030783397,
+        "p_value": 2.2163751447925542e-20,
+        "ci_low": 0.006023752829419664,
+        "ci_high": 0.009262179481558526
+      },
+      "paired_bootstrap_pr_auc": {
+        "metric": "pr_auc",
+        "metric_a": 0.42892607569024604,
+        "metric_b": 0.41745141431998734,
+        "diff": 0.01147466137025871,
+        "ci_low": 0.006746942352787309,
+        "ci_high": 0.016259979004141008,
+        "p_value": 0.000999000999000999,
+        "n_bootstrap": 1000
+      },
+      "paired_bootstrap_f1": {
+        "metric": "f1",
+        "metric_a": 0.4705548621354817,
+        "metric_b": 0.46084860714085535,
+        "diff": 0.009706254994626351,
+        "ci_low": 0.0055101652250433555,
+        "ci_high": 0.014120827056990533,
+        "p_value": 0.000999000999000999,
+        "n_bootstrap": 1000
+      },
+      "mcnemar": {
+        "n11": 40124,
+        "n10": 1281,
+        "n01": 994,
+        "n00": 8338,
+        "method": "chi2_continuity_corrected",
+        "statistic": 35.95428571428572,
+        "p_value": 2.0200157727308386e-09
+      },
+      "wilcoxon_across_seeds": {
+        "roc_auc": {
+          "mean_diff": 0.00762728228752847,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        },
+        "pr_auc": {
+          "mean_diff": 0.013887990782749026,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        },
+        "f1": {
+          "mean_diff": 0.00805116592456454,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        },
+        "mcc": {
+          "mean_diff": 0.009929392449752694,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        }
+      }
+    },
+    "mlp": {
+      "delong_roc_auc": {
+        "auc_a": 0.8281826514016375,
+        "auc_b": 0.8214060125673377,
+        "diff": 0.006776638834299797,
+        "se_diff": 0.0009324270842235027,
+        "z_stat": 7.267741305416046,
+        "p_value": 3.6554797036169905e-13,
+        "ci_low": 0.004949115331012036,
+        "ci_high": 0.008604162337587559
+      },
+      "paired_bootstrap_pr_auc": {
+        "metric": "pr_auc",
+        "metric_a": 0.42436476174172844,
+        "metric_b": 0.41745141431998734,
+        "diff": 0.006913347421741101,
+        "ci_low": 0.00139489390723242,
+        "ci_high": 0.012661693921800674,
+        "p_value": 0.017982017982017984,
+        "n_bootstrap": 1000
+      },
+      "paired_bootstrap_f1": {
+        "metric": "f1",
+        "metric_a": 0.4731182795698925,
+        "metric_b": 0.46084860714085535,
+        "diff": 0.012269672429037148,
+        "ci_low": 0.007512725166727969,
+        "ci_high": 0.01741405449972287,
+        "p_value": 0.000999000999000999,
+        "n_bootstrap": 1000
+      },
+      "mcnemar": {
+        "n11": 39774,
+        "n10": 1506,
+        "n01": 1344,
+        "n00": 8113,
+        "method": "chi2_continuity_corrected",
+        "statistic": 9.095087719298245,
+        "p_value": 0.0025629691891866503
+      },
+      "wilcoxon_across_seeds": {
+        "roc_auc": {
+          "mean_diff": 0.005351915394015761,
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "n_pairs": 5
+        },
+        "pr_auc": {
+          "mean_diff": 0.007034032631085596,
+          "statistic": 1.0,
+          "p_value": 0.125,
+          "n_pairs": 5
+        },
+        "f1": {
+          "mean_diff": 0.004781076980554333,
+          "statistic": 3.0,
+          "p_value": 0.3125,
+          "n_pairs": 5
+        },
+        "mcc": {
+          "mean_diff": 0.0060384777189040565,
+          "statistic": 3.0,
+          "p_value": 0.3125,
+          "n_pairs": 5
+        }
+      }
+    }
+  }
+}

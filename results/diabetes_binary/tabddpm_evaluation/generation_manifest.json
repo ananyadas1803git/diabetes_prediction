@@ -1,0 +1,64 @@
+{
+  "status": "complete",
+  "created_utc": "2026-12-25T03:43:40.927593+00:00",
+  "implementation": "src.diffusion.tabular_diffusion.TabularDiffusion; continuous Gaussian DDPM, not canonical mixed-type TabDDPM",
+  "random_seed": 42,
+  "training_partition_rows": 152207,
+  "minority_training_rows": 21207,
+  "training_labels_used": [
+    1
+  ],
+  "synthetic_class_label": 1,
+  "synthetic_sample_count": 200,
+  "generation_settings": {
+    "device": "cpu",
+    "num_timesteps": 100,
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "beta_schedule": "linear",
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "epochs": 50,
+    "num_synthetic_samples": 200,
+    "use_synthetic_augmentation": true,
+    "generate_positive_synthetic_only": true
+  },
+  "training_runtime_seconds": 3.7617094999877736,
+  "generation_runtime_seconds": 0.03917424997780472,
+  "pre_projection_violations_by_feature": {
+    "HighBP": 200,
+    "HighChol": 200,
+    "CholCheck": 200,
+    "Smoker": 200,
+    "Stroke": 200,
+    "HeartDiseaseorAttack": 200,
+    "PhysActivity": 200,
+    "Fruits": 200,
+    "Veggies": 200,
+    "HvyAlcoholConsump": 200,
+    "AnyHealthcare": 200,
+    "NoDocbcCost": 200,
+    "DiffWalk": 200,
+    "Sex": 200,
+    "GenHlth": 200,
+    "Age": 200,
+    "Education": 200,
+    "Income": 200,
+    "MentHlth": 200,
+    "PhysHlth": 200,
+    "BMI": 200
+  },
+  "post_projection_invalid_values": 0,
+  "training_derived_numeric_ranges": {
+    "BMI": [
+      12,
+      98
+    ]
+  },
+  "domain_projection": "inverse train-fitted scaling; threshold binary features; round and clip ordinal/count/BMI values; recompute derived features",
+  "split_dataset_sha256": "19f367e3e3350768f0c144c5d73ee5b355f67a57eaaa86ca7bd8aec594d8b1d0",
+  "synthetic_samples_csv": "results/diabetes_binary/tabddpm_evaluation/synthetic_minority_samples.csv",
+  "torch_version": "2.13.0"
+}

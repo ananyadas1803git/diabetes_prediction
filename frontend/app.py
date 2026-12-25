@@ -56,13 +56,23 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 API_URL = "http://localhost:8000"
+def _resolve_artifact(*candidates: str) -> Path | None:
+    for candidate in candidates:
+        path = PROJECT_ROOT / candidate
+        if path.exists():
+            return path
+    return None
+
+
 def load_model_locally():
     try:
-        model_path = PROJECT_ROOT / "models/xgboost_model.joblib"
-        scaler_path = PROJECT_ROOT / "models/scaler.joblib"
-        selector_path = PROJECT_ROOT / "models/feature_selector.joblib"
-        
-        if model_path.exists() and scaler_path.exists() and selector_path.exists():
+        model_path = _resolve_artifact("models/diabetes_binary_xgboost.joblib", "models/xgboost_model.joblib")
+        scaler_path = _resolve_artifact("models/diabetes_binary_scaler.joblib", "models/scaler.joblib")
+        selector_path = _resolve_artifact(
+            "models/diabetes_binary_feature_selector.joblib", "models/feature_selector.joblib"
+        )
+
+        if model_path and scaler_path and selector_path:
             model = joblib.load(model_path)
             scaler = joblib.load(scaler_path)
             selector = joblib.load(selector_path)
@@ -86,8 +96,9 @@ def predict_via_api(features: dict):
 def compute_derived_features(payload: dict[str, float | int]) -> dict[str, float | int]:
     bmi = float(payload["BMI"])
     age = float(payload["Age"])
-    bmi_category = int(np.digitize([bmi], [18.5, 24.9, 29.9])[0])
-    age_group = int(np.digitize([age], [30, 50, 65])[0])
+    bmi_category = int(np.digitize([bmi], [18.5, 24.9, 29.9], right=True)[0])
+    # BRFSS2015 Age codes: 1-2 (<30), 3-6 (30-49), 7-9 (50-64), 10-13 (65+)
+    age_group = int(np.digitize([age], [2, 6, 9], right=True)[0])
     metabolic_risk = int(
         payload["HighBP"] + payload["HighChol"] + payload["HeartDiseaseorAttack"] + payload["Stroke"]
     )
@@ -193,9 +204,9 @@ def main():
                 phys_hlth = st.number_input("Poor Physical Health Days", min_value=0, max_value=30, value=2, help="Number of days physical health was not good")
                 diff_walk = st.selectbox("Difficulty Walking", [0, 1], index=0, help="1 if the patient has difficulty walking")
                 sex = st.selectbox("Sex", [0, 1], index=1, help="0 or 1 gender encoding")
-                age = st.number_input("Age (years)", min_value=0, max_value=120, value=45, help="Age in years")
-                education = st.number_input("Education Level", min_value=0, max_value=6, value=4, help="Education level encoding")
-                income = st.number_input("Income Level", min_value=0, max_value=8, value=4, help="Income level encoding")
+                age = st.number_input("Age Category (1-13)", min_value=1, max_value=13, value=6, help="BRFSS2015 5-year age code: 1=18-24, 2=25-29, ..., 13=80+")
+                education = st.number_input("Education Level (1-6)", min_value=1, max_value=6, value=4, help="Education level encoding (1-6)")
+                income = st.number_input("Income Level (1-8)", min_value=1, max_value=8, value=4, help="Income level encoding (1-8)")
             submitted = st.form_submit_button("Predict Diabetes Risk", use_container_width=True)
         if submitted:
             st.markdown('<h2 class="sub-header">Prediction Results</h2>', unsafe_allow_html=True)
@@ -274,54 +285,47 @@ def main():
     elif page == "About Model":
         st.markdown('<h2 class="sub-header">Model Information</h2>', unsafe_allow_html=True)
         st.markdown("""
-        ### Diffusion-Enhanced TSO-HBA Optimized XGBoost Framework
-        
-        This diabetes prediction system uses an advanced machine learning framework combining:
-        
-        - **Tabular Diffusion Model**: Generates synthetic patient data for data augmentation
-        - **Hybrid TSO-HBA Optimization**: Custom metaheuristic algorithm for hyperparameter tuning
-        - **XGBoost Classifier**: State-of-the-art gradient boosting algorithm
-        - **Multi-Method Feature Selection**: Correlation filtering, Mutual Information, RFE, and XGBoost importance
-        
-        ### Model Performance
-        
-        The model is evaluated using multiple metrics:
-        - Accuracy
-        - Precision
-        - Recall
-        - F1-Score
-        - ROC-AUC
-        
-        ### Features Used
-        
-        The model uses the following patient features:
-        - Pregnancies
-        - Glucose level
-        - Blood pressure
-        - Skin thickness
-        - Insulin level
-        - BMI
-        - Diabetes pedigree function
-        - Age
+        ### BRFSS 2015 Diabetes Risk Research Framework
+
+        This application serves a model trained on the **BRFSS 2015 Diabetes Binary Health Indicators** dataset (253,680 survey records, 21 predictors + 6 engineered features, target `Diabetes_binary`):
+
+        - **Leak-free Evaluation**: Duplicate-safe `StratifiedGroupKFold` splits, train-only preprocessing, and validation-only threshold & Platt calibration.
+        - **Hyperparameter Optimization**: Hybrid TSO-HBA and Optuna TPE optimization maximizing validation PR-AUC.
+        - **Explainability & Rigor**: SHAP explanations, multi-seed statistical testing (DeLong, paired bootstrap, McNemar, Wilcoxon), calibration/DCA, and subgroup audits.
+        - **Augmentation Scope**: `TabularDiffusion` implements continuous Gaussian DDPM with post-hoc projection (not canonical mixed-type TabDDPM).
+
+        *Note: BRFSS 2015 is self-reported cross-sectional survey data. Predictions are for research demonstration only, not clinical diagnosis.*
+
+        ### Evaluation Metrics
+
+        - ROC-AUC & PR-AUC (Average Precision)
+        - Precision, Recall, F1-Score, Specificity, Balanced Accuracy & MCC
+        - Calibration: Brier Score, Log-Loss & Expected Calibration Error (ECE)
         """)
     elif page == "Feature Information":
-        st.markdown('<h2 class="sub-header">Feature Descriptions</h2>', unsafe_allow_html=True)
+        st.markdown('<h2 class="sub-header">BRFSS 2015 Feature Descriptions</h2>', unsafe_allow_html=True)
         feature_info = {
-            "Pregnancies": "Number of times the patient has been pregnant",
-            "Glucose": "Plasma glucose concentration after a 2-hour oral glucose tolerance test (mg/dL)",
-            "Blood Pressure": "Diastolic blood pressure (mm Hg)",
-            "Skin Thickness": "Triceps skin fold thickness (mm)",
-            "Insulin": "2-Hour serum insulin (mu U/ml)",
-            "BMI": "Body mass index (weight in kg/(height in m)^2)",
-            "Diabetes Pedigree Function": "A function that scores likelihood of diabetes based on family history",
-            "Age": "Age of the patient (years)"
+            "HighBP": "1 if told you have high blood pressure, else 0",
+            "HighChol": "1 if told you have high cholesterol, else 0",
+            "CholCheck": "1 if cholesterol checked in the past 5 years, else 0",
+            "BMI": "Body mass index (weight in kg / height in m^2)",
+            "Smoker": "1 if smoked at least 100 cigarettes in lifetime, else 0",
+            "Stroke": "1 if ever told you had a stroke, else 0",
+            "HeartDiseaseorAttack": "1 if coronary heart disease (CHD) or myocardial infarction (MI), else 0",
+            "PhysActivity": "1 if physical activity in past 30 days (not including job), else 0",
+            "Fruits / Veggies": "1 if consumes fruit / vegetables 1 or more times per day, else 0",
+            "HvyAlcoholConsump": "Heavy drinking indicator (adult men >=14 drinks/wk, women >=7 drinks/wk)",
+            "AnyHealthcare / NoDocbcCost": "Healthcare coverage indicator / could not see doctor due to cost",
+            "GenHlth": "Self-rated general health (1=Excellent, 2=Very good, 3=Good, 4=Fair, 5=Poor)",
+            "MentHlth / PhysHlth": "Number of days in past 30 days with poor mental / physical health (0-30)",
+            "DiffWalk": "1 if serious difficulty walking or climbing stairs, else 0",
+            "Sex": "0 = Female, 1 = Male",
+            "Age": "13-level BRFSS age category (1 = 18-24, 2 = 25-29, ..., 13 = 80+)",
+            "Education": "Education level code (1-6)",
+            "Income": "Annual household income code (1-8)",
         }
         for feature, description in feature_info.items():
             with st.expander(feature):
                 st.write(description)
-        st.markdown('<h2 class="sub-header">Normal Ranges</h2>', unsafe_allow_html=True)
-        normal_ranges = {"Glucose": "70-140 mg/dL (fasting: 70-99 mg/dL)","Blood Pressure": "60-80 mm Hg (diastolic)","BMI": "18.5-24.9 (normal weight)","Insulin": "16-166 mIU/L (fasting: 2-20 mIU/L)"}
-        for feature, range_val in normal_ranges.items():
-            st.write(f"**{feature}**: {range_val}")
 if __name__ == "__main__":
     main()

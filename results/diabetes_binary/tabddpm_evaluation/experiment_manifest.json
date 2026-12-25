@@ -1,0 +1,378 @@
+{
+  "status": "complete",
+  "created_utc": "2026-12-25T03:43:42.359175+00:00",
+  "method_name_caveat": "The repository implementation is a generic continuous Gaussian DDPM, not canonical mixed-type TabDDPM. Findings apply to this implementation with explicit domain projection.",
+  "dataset": "data/raw/diabetes_binary_health_indicators_BRFSS2015.csv",
+  "target": "Diabetes_binary",
+  "dataset_sha256": "19f367e3e3350768f0c144c5d73ee5b355f67a57eaaa86ca7bd8aec594d8b1d0",
+  "fixed_split_manifest": "results/diabetes_binary/split_manifest.json",
+  "partition_rows": {
+    "train": 152207,
+    "validation": 50736,
+    "test": 50737
+  },
+  "partition_positive_counts": {
+    "train": 21207,
+    "validation": 7069,
+    "test": 7070
+  },
+  "random_seed": 42,
+  "model_seeds": {
+    "diffusion_torch_numpy_python": 42,
+    "xgboost_original": 42,
+    "xgboost_augmented": 42
+  },
+  "generation_settings": {
+    "implementation_class": "src.diffusion.tabular_diffusion.TabularDiffusion; continuous Gaussian DDPM, not canonical mixed-type TabDDPM",
+    "training_rows": 21207,
+    "training_source": "positive-class rows from training partition only; preprocessed with train-fitted scaler",
+    "synthetic_class_label": 1,
+    "synthetic_samples_requested_and_generated": 200,
+    "generation_settings": {
+      "device": "cpu",
+      "num_timesteps": 100,
+      "beta_start": 0.0001,
+      "beta_end": 0.02,
+      "beta_schedule": "linear",
+      "hidden_dim": 64,
+      "num_layers": 2,
+      "batch_size": 256,
+      "learning_rate": 0.001,
+      "epochs": 50,
+      "num_synthetic_samples": 200,
+      "use_synthetic_augmentation": true,
+      "generate_positive_synthetic_only": true
+    },
+    "training_runtime_seconds": 3.7617094999877736,
+    "generation_runtime_seconds": 0.03917424997780472,
+    "runtime_excludes": "XGBoost fitting, fidelity calculations, and plot rendering"
+  },
+  "domain_validation": {
+    "pre_projection_violations_by_feature": {
+      "HighBP": 200,
+      "HighChol": 200,
+      "CholCheck": 200,
+      "Smoker": 200,
+      "Stroke": 200,
+      "HeartDiseaseorAttack": 200,
+      "PhysActivity": 200,
+      "Fruits": 200,
+      "Veggies": 200,
+      "HvyAlcoholConsump": 200,
+      "AnyHealthcare": 200,
+      "NoDocbcCost": 200,
+      "DiffWalk": 200,
+      "Sex": 200,
+      "GenHlth": 200,
+      "Age": 200,
+      "Education": 200,
+      "Income": 200,
+      "MentHlth": 200,
+      "PhysHlth": 200,
+      "BMI": 200
+    },
+    "post_projection_invalid_values": 0,
+    "binary_features": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "DiffWalk",
+      "Sex"
+    ],
+    "allowed_categories": {
+      "GenHlth": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "Age": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "Education": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "Income": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "MentHlth": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "PhysHlth": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    "numeric_ranges_from_training_only": {
+      "BMI": [
+        12,
+        98
+      ]
+    },
+    "projection": "inverse train-fitted scaling; threshold binary features; round and clip ordinal/count/BMI values; recompute derived features"
+  },
+  "class_balance": {
+    "original_train": {
+      "class_0": 131000,
+      "class_1": 21207
+    },
+    "augmented_train": {
+      "class_0": 131000,
+      "class_1": 21407
+    },
+    "minority_fraction_original": 0.1393299913932999,
+    "minority_fraction_augmented": 0.1404594277165747,
+    "positive_to_negative_ratio_augmented": 0.16341221374045803
+  },
+  "xgboost_configuration_shared_by_both_models": {
+    "objective": "binary:logistic",
+    "eval_metric": "logloss",
+    "random_state": 42,
+    "n_jobs": 1,
+    "scale_pos_weight": 6.177205639647286,
+    "other_parameters": "XGBClassifier library defaults"
+  },
+  "xgboost_training_runtime_seconds": {
+    "original_training_data": 0.5227154589956626,
+    "ddpm_augmented_training_data": 0.5324980829609558
+  },
+  "imbalance_strategy": "Fixed scale_pos_weight derived from original training labels and held constant for both models, isolating the effect of adding synthetic rows.",
+  "validation_threshold_selection": {
+    "method": "maximize positive-class F1",
+    "fixed_choices": {
+      "original_training_data": {
+        "threshold": 0.6554053425788879,
+        "validation_f1": 0.4665477252453167
+      },
+      "ddpm_augmented_training_data": {
+        "threshold": 0.6859986782073975,
+        "validation_f1": 0.46415408393770063
+      }
+    }
+  },
+  "fidelity_procedure": {
+    "comparison_reference": "real positive-class training rows only",
+    "categorical_marginals": "total variation distance",
+    "numeric_marginals": "two-sample Kolmogorov-Smirnov statistic and Wasserstein distance",
+    "feature_relationships": "pairwise Spearman correlation matrices; mean absolute off-diagonal correlation difference"
+  },
+  "software_versions": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "torch": "2.13.0",
+    "xgboost": "3.2.0"
+  },
+  "validation_test_is_real_only": true,
+  "test_metrics": "computed once after model configurations and validation thresholds were fixed",
+  "results_csv": "results/diabetes_binary/tabddpm_evaluation/xgboost_comparison.csv",
+  "synthetic_samples_csv": "results/diabetes_binary/tabddpm_evaluation/synthetic_minority_samples.csv",
+  "feature_fidelity_csv": "results/diabetes_binary/tabddpm_evaluation/feature_fidelity.csv",
+  "fidelity_summary": {
+    "mean_absolute_off_diagonal_spearman_correlation_difference": 0.09066894117827555,
+    "mean_categorical_total_variation_distance": 0.12134269345027586,
+    "mean_numeric_ks_statistic": 0.07278775875890037,
+    "mean_numeric_wasserstein_distance": 1.354180930824728,
+    "c2st": {
+      "c2st_roc_auc_mean": 0.7504250000000001,
+      "c2st_roc_auc_std": 0.019723993954065114,
+      "n_real": 1000,
+      "n_synthetic": 200,
+      "cv_folds": 5
+    },
+    "privacy_dcr": {
+      "synth_to_train_dcr_median": 1.3064604462987335,
+      "synth_to_train_dcr_p05": 0.4495263340249491,
+      "synth_to_train_dcr_mean": 1.3849359506765546,
+      "synth_exact_match_rate": 0.0,
+      "n_reference_train": 20000,
+      "n_synthetic": 200,
+      "holdout_to_train_dcr_median": 1.4149315212737714,
+      "holdout_to_train_dcr_p05": 0.4293883430363238,
+      "dcr_median_ratio_synth_over_holdout": 0.923338286451214
+    },
+    "tstr_utility": {
+      "trtr_logreg_roc_auc": 0.824630915878753,
+      "tstr_pos_replaced_logreg_roc_auc": 0.7275910712192432,
+      "roc_auc_gap_tstr_minus_trtr": -0.09703984465950988,
+      "n_real_positives": 21207,
+      "n_synthetic_positives": 200
+    },
+    "domain_consistency": {
+      "total_invalid_values": 0,
+      "invalid_by_feature": {
+        "HighBP": 0,
+        "HighChol": 0,
+        "CholCheck": 0,
+        "Smoker": 0,
+        "Stroke": 0,
+        "HeartDiseaseorAttack": 0,
+        "PhysActivity": 0,
+        "Fruits": 0,
+        "Veggies": 0,
+        "HvyAlcoholConsump": 0,
+        "AnyHealthcare": 0,
+        "NoDocbcCost": 0,
+        "DiffWalk": 0,
+        "Sex": 0,
+        "GenHlth": 0,
+        "Age": 0,
+        "Education": 0,
+        "Income": 0,
+        "MentHlth": 0,
+        "PhysHlth": 0
+      },
+      "clinical_sign_checks": {
+        "spearman_GenHlth_PhysHlth": {
+          "correlation": 0.20475276918003596,
+          "positive_as_expected": true
+        },
+        "spearman_GenHlth_DiffWalk": {
+          "correlation": 0.014927311360775039,
+          "positive_as_expected": true
+        },
+        "spearman_HighBP_Age": {
+          "correlation": -0.06868167733092446,
+          "positive_as_expected": false
+        }
+      }
+    }
+  },
+  "statistical_tests_augmented_vs_original": {
+    "delong_roc_auc": {
+      "auc_a": 0.8219579378055646,
+      "auc_b": 0.8214060125673377,
+      "diff": 0.0005519252382268913,
+      "se_diff": 0.0007138565051358544,
+      "z_stat": 0.7731599197542567,
+      "p_value": 0.43942774307515975,
+      "ci_low": -0.0008472078019690155,
+      "ci_high": 0.0019510582784227981
+    },
+    "paired_bootstrap_pr_auc": {
+      "metric": "pr_auc",
+      "metric_a": 0.41868232416934814,
+      "metric_b": 0.41745141431998734,
+      "diff": 0.0012309098493608062,
+      "ci_low": -0.003208258088876818,
+      "ci_high": 0.006105716045496658,
+      "p_value": 0.5984015984015985,
+      "n_bootstrap": 1000
+    },
+    "paired_bootstrap_f1": {
+      "metric": "f1",
+      "metric_a": 0.46027727546714886,
+      "metric_b": 0.46084860714085535,
+      "diff": -0.0005713316737064877,
+      "ci_low": -0.005463095977560019,
+      "ci_high": 0.004474994613686019,
+      "p_value": 0.8191808191808192,
+      "n_bootstrap": 1000
+    },
+    "mcnemar": {
+      "n11": 40271,
+      "n10": 1512,
+      "n01": 847,
+      "n00": 8107,
+      "method": "chi2_continuity_corrected",
+      "statistic": 186.89953370072064,
+      "p_value": 1.5105130683076644e-42
+    }
+  },
+  "test_evaluation_runtime_seconds": 0.12770483398344368,
+  "total_experiment_runtime_seconds": 74.71381999994628,
+  "completed_utc": "2026-12-25T03:43:59.359739+00:00"
+}

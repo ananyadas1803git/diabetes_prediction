@@ -1,0 +1,52 @@
+{
+  "dataset_path": "data/raw/diabetes_binary_health_indicators_BRFSS2015.csv",
+  "dataset_sha256": "19f367e3e3350768f0c144c5d73ee5b355f67a57eaaa86ca7bd8aec594d8b1d0",
+  "target_column": "Diabetes_binary",
+  "random_seed": 42,
+  "split_seeds": {
+    "test_holdout": 42,
+    "validation_holdout": 43
+  },
+  "split_method": "StratifiedGroupKFold (5 folds, then 4 folds)",
+  "group_definition": "Exact predictor-row equality excluding target; conflicting labels remain grouped",
+  "requested_fractions": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "partitions": {
+    "train": {
+      "rows": 152207,
+      "fraction": 0.5999960580258593,
+      "class_counts": {
+        "0.0": 131000,
+        "1.0": 21207
+      }
+    },
+    "validation": {
+      "rows": 50736,
+      "fraction": 0.2,
+      "class_counts": {
+        "0.0": 43667,
+        "1.0": 7069
+      }
+    },
+    "test": {
+      "rows": 50737,
+      "fraction": 0.20000394197414065,
+      "class_counts": {
+        "0.0": 43667,
+        "1.0": 7070
+      }
+    }
+  },
+  "unique_predictor_groups": 227908,
+  "duplicate_predictor_rows": 25772,
+  "predictor_groups_with_conflicting_labels": 1566,
+  "cross_partition_duplicate_groups": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "scikit_learn_version": "1.9.0"
+}

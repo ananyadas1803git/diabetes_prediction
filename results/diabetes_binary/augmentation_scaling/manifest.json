@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-12-25T04:08:41.422375+00:00",
+  "counts": [
+    200,
+    2000,
+    5000,
+    10000
+  ],
+  "epochs": 50,
+  "seed": 42,
+  "fixed_scale_pos_weight": 6.177205639647286,
+  "fidelity_diagnostics": {
+    "ddpm_pool_meta": {
+      "train_seconds": 3.7218630829593167,
+      "gen_seconds": 0.4098134159576148,
+      "final_loss": 0.4062374351823628
+    },
+    "diagnostic_sample_count": 2000,
+    "continuous_ddpm": {
+      "c2st": {
+        "c2st_roc_auc_mean": 0.76891575,
+        "c2st_roc_auc_std": 0.01963282605898856,
+        "n_real": 5000,
+        "n_synthetic": 2000,
+        "cv_folds": 5
+      },
+      "dcr": {
+        "synth_to_train_dcr_median": 1.5863545349079553,
+        "synth_to_train_dcr_p05": 0.5245364077700821,
+        "synth_to_train_dcr_mean": 1.6884719042766578,
+        "synth_exact_match_rate": 0.0015,
+        "n_reference_train": 20000,
+        "n_synthetic": 2000,
+        "holdout_to_train_dcr_median": 1.7150156265673409,
+        "holdout_to_train_dcr_p05": 0.48853261161117806,
+        "dcr_median_ratio_synth_over_holdout": 0.9249796388637549
+      }
+    },
+    "smote_knn_interp": {
+      "c2st": {
+        "c2st_roc_auc_mean": 0.5026680000000001,
+        "c2st_roc_auc_std": 0.027247988079397715,
+        "n_real": 5000,
+        "n_synthetic": 2000,
+        "cv_folds": 5
+      },
+      "dcr": {
+        "synth_to_train_dcr_median": 0.509490258257277,
+        "synth_to_train_dcr_p05": 0.04163367235567937,
+        "synth_to_train_dcr_mean": 0.6362218590653379,
+        "synth_exact_match_rate": 0.003,
+        "n_reference_train": 20000,
+        "n_synthetic": 2000,
+        "holdout_to_train_dcr_median": 1.7150156265673409,
+        "holdout_to_train_dcr_p05": 0.48853261161117806,
+        "dcr_median_ratio_synth_over_holdout": 0.29707616091932537
+      }
+    }
+  },
+  "note": "Continuous Gaussian DDPM with post-hoc domain projection (not canonical mixed-type TabDDPM). SMOTE-style baseline uses k-NN linear interpolation via scikit-learn NearestNeighbors."
+}

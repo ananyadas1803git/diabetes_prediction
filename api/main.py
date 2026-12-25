@@ -33,24 +33,34 @@ DERIVED_FEATURES = [
 FEATURE_NAMES = RAW_FEATURES + DERIVED_FEATURES
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+def _resolve_artifact(*candidates: str) -> Path | None:
+    for candidate in candidates:
+        path = Path(candidate)
+        if path.exists():
+            return path
+    return None
+
+
 def load_model_and_dependencies() -> None:
     global model, scaler, feature_selector
-    
+
     try:
-        model_path = Path("models/xgboost_model.joblib")
-        if model_path.exists():
+        model_path = _resolve_artifact("models/diabetes_binary_xgboost.joblib", "models/xgboost_model.joblib")
+        if model_path is not None:
             model = joblib.load(model_path)
-            logger.info("Model loaded successfully")
+            logger.info("Model loaded successfully from %s", model_path)
         else:
             logger.warning("Model file not found")
-        scaler_path = Path("models/scaler.joblib")
-        if scaler_path.exists():
+        scaler_path = _resolve_artifact("models/diabetes_binary_scaler.joblib", "models/scaler.joblib")
+        if scaler_path is not None:
             scaler = joblib.load(scaler_path)
-            logger.info("Scaler loaded successfully")
-        selector_path = Path("models/feature_selector.joblib")
-        if selector_path.exists():
+            logger.info("Scaler loaded successfully from %s", scaler_path)
+        selector_path = _resolve_artifact(
+            "models/diabetes_binary_feature_selector.joblib", "models/feature_selector.joblib"
+        )
+        if selector_path is not None:
             feature_selector = joblib.load(selector_path)
-            logger.info("Feature selector loaded successfully")      
+            logger.info("Feature selector loaded successfully from %s", selector_path)
     except Exception as e:
         logger.error(f"Error loading model dependencies: {e}")
 @app.on_event("startup")
@@ -92,8 +102,9 @@ async def get_model_info():
 def compute_derived_features(payload: dict[str, float | int]) -> dict[str, float | int]:
     bmi = float(payload["BMI"])
     age = float(payload["Age"])
-    bmi_category = int(np.digitize([bmi], [18.5, 24.9, 29.9])[0])
-    age_group = int(np.digitize([age], [30, 50, 65])[0])
+    bmi_category = int(np.digitize([bmi], [18.5, 24.9, 29.9], right=True)[0])
+    # BRFSS2015 Age codes: 1-2 (<30), 3-6 (30-49), 7-9 (50-64), 10-13 (65+)
+    age_group = int(np.digitize([age], [2, 6, 9], right=True)[0])
     metabolic_risk = int(
         payload["HighBP"] + payload["HighChol"] + payload["HeartDiseaseorAttack"] + payload["Stroke"]
     )

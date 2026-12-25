@@ -14,15 +14,15 @@ class PredictionRequest(BaseModel):
     HvyAlcoholConsump: int = Field(..., ge=0, le=1, description="Heavy alcohol consumption indicator")
     AnyHealthcare: int = Field(..., ge=0, le=1, description="Has any healthcare coverage")
     NoDocbcCost: int = Field(..., ge=0, le=1, description="Cannot see doctor because of cost")
-    GenHlth: int = Field(..., ge=0, description="General health rating")
-    MentHlth: int = Field(..., ge=0, description="Number of days mental health was not good")
-    PhysHlth: int = Field(..., ge=0, description="Number of days physical health was not good")
+    GenHlth: int = Field(..., ge=1, le=5, description="General health rating (1=Excellent to 5=Poor)")
+    MentHlth: int = Field(..., ge=0, le=30, description="Number of days mental health was not good (0-30)")
+    PhysHlth: int = Field(..., ge=0, le=30, description="Number of days physical health was not good (0-30)")
     DiffWalk: int = Field(..., ge=0, le=1, description="Difficulty walking indicator")
-    Sex: int = Field(..., ge=0, le=1, description="Sex indicator (0 or 1)")
-    Age: int = Field(..., ge=0, description="Age in years")
-    Education: int = Field(..., ge=0, description="Education level")
-    Income: int = Field(..., ge=0, description="Income level")
-    model_config = {"json_schema_extra": {"example": {"HighBP": 1, "HighChol": 0, "CholCheck": 1, "BMI": 28.5, "Smoker": 0, "Stroke": 0, "HeartDiseaseorAttack": 0, "PhysActivity": 1, "Fruits": 1, "Veggies": 1, "HvyAlcoholConsump": 0, "AnyHealthcare": 1, "NoDocbcCost": 0, "GenHlth": 3, "MentHlth": 5, "PhysHlth": 2, "DiffWalk": 0, "Sex": 1, "Age": 45, "Education": 4, "Income": 3}}}
+    Sex: int = Field(..., ge=0, le=1, description="Sex indicator (0=Female, 1=Male)")
+    Age: int = Field(..., ge=1, le=13, description="BRFSS 13-level age category (1=18-24, ..., 13=80+)")
+    Education: int = Field(..., ge=1, le=6, description="Education level (1-6)")
+    Income: int = Field(..., ge=1, le=8, description="Income level (1-8)")
+    model_config = {"json_schema_extra": {"example": {"HighBP": 1, "HighChol": 0, "CholCheck": 1, "BMI": 28.5, "Smoker": 0, "Stroke": 0, "HeartDiseaseorAttack": 0, "PhysActivity": 1, "Fruits": 1, "Veggies": 1, "HvyAlcoholConsump": 0, "AnyHealthcare": 1, "NoDocbcCost": 0, "GenHlth": 3, "MentHlth": 5, "PhysHlth": 2, "DiffWalk": 0, "Sex": 1, "Age": 6, "Education": 4, "Income": 3}}}
 class PredictionResponse(BaseModel):
     prediction: int = Field(..., description="Predicted class (0 = Non-diabetic, 1 = Diabetic)")
     probability: float = Field(..., ge=0, le=1, description="Probability of being diabetic")
